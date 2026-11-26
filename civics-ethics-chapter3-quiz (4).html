@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 3 Quiz: Ethical Decision Making and Moral Judgments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+Ethiopic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#edf1f0;
+  --surface:#ffffff;
+  --ink:#14232b;
+  --muted:#5a6b72;
+  --line:#cfd9d7;
+  --brand:#0b5d57;
+  --brand-ink:#ffffff;
+  --brand-soft:#d8ebe8;
+  --gold:#c98a0b;
+  --right:#17703f;
+  --right-soft:#dcf1e4;
+  --wrong:#a8342a;
+  --wrong-soft:#f7dfdb;
+  --ui:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --read:"Literata",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1a1e;
+    --surface:#172429;
+    --ink:#e8eeed;
+    --muted:#9bacb1;
+    --line:#2b3d43;
+    --brand:#5cc2b6;
+    --brand-ink:#0b1a1d;
+    --brand-soft:#1d3a3a;
+    --gold:#e3a93a;
+    --right:#6fd69b;
+    --right-soft:#173a29;
+    --wrong:#f0948a;
+    --wrong-soft:#40201d;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55}
+.hidden{display:none !important}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Login */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:520px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:40px 36px}
+.big-number{font-family:var(--read);font-weight:600;font-size:96px;line-height:.9;color:var(--brand);margin:0 0 8px}
+.login h1{font-family:var(--read);font-weight:600;font-size:28px;line-height:1.2;margin:0 0 12px}
+.login p{margin:0 0 24px;color:var(--muted)}
+.login label{display:block;font-weight:500;margin-bottom:6px}
+.login input{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.login .lbl2{margin-top:14px}
+.login input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-soft)}
+.error{color:var(--wrong);min-height:1.5em;margin:6px 0 14px;font-size:15px}
+.btn{display:inline-block;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:12px 24px;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
+.btn.block{width:100%}
+
+/* Top bar */
+.bar{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar-in{max-width:820px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px}
+.who{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.progress{flex:1;height:8px;background:var(--brand-soft);border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--brand);transition:width .25s}
+.count{font-size:15px;color:var(--muted);white-space:nowrap}
+.link{background:none;border:0;color:var(--brand);text-decoration:underline;padding:4px;font-size:15px}
+
+main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+.intro h1{font-family:var(--read);font-weight:600;font-size:30px;line-height:1.2;margin:8px 0 8px}
+.intro p{color:var(--muted);margin:0 0 24px}
+
+/* Result */
+.result{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-left:8px solid var(--gold);border-radius:12px;padding:24px 28px;margin-bottom:28px}
+.result h2{font-family:var(--read);font-weight:600;margin:0 0 4px;font-size:24px}
+.score{font-family:var(--read);font-weight:600;font-size:56px;line-height:1;margin:10px 0}
+.score small{font-size:22px;color:var(--muted);font-weight:400}
+.result p{margin:0 0 16px;color:var(--muted)}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Questions */
+.q{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin:0 0 18px}
+.q.missing{border-color:var(--wrong);box-shadow:0 0 0 3px var(--wrong-soft)}
+.q legend{padding:0;float:left;width:100%;font-family:var(--read);font-size:19px;line-height:1.45;font-weight:400;margin-bottom:14px}
+.q legend b{font-family:var(--ui);color:var(--brand);margin-right:8px}
+.opts{clear:both;display:grid;gap:8px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--brand)}
+.opt input{margin-top:5px;accent-color:var(--brand)}
+.opt .ltr{font-weight:700;color:var(--muted);min-width:1.2em}
+.opt.chosen{border-color:var(--brand);background:var(--brand-soft)}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--line)}
+.opt.correct{border-color:var(--right);background:var(--right-soft)}
+.opt.incorrect{border-color:var(--wrong);background:var(--wrong-soft)}
+.tag{margin-left:auto;font-size:14px;font-weight:700;white-space:nowrap;padding-left:10px}
+.opt.correct .tag{color:var(--right)}
+.opt.incorrect .tag{color:var(--wrong)}
+.why{margin-top:14px;padding:12px 16px;border-radius:8px;background:var(--bg);border-left:4px solid var(--brand);font-size:16px}
+.why strong{display:block;margin-bottom:2px}
+.why .ans{font-weight:700;margin:4px 0 6px}
+.why .mine{color:var(--wrong);font-weight:500;margin:4px 0 0}
+.why .exp-label{font-weight:700;margin-top:6px}
+.why.skipped{border-left-color:var(--gold)}
+
+.am{font-family:"Noto Sans Ethiopic","Nyala","Abyssinica SIL",var(--ui)}
+.note{font-family:var(--ui);font-size:14px;color:var(--muted);margin-left:8px}
+.hunger-reply{margin:0 0 16px;padding:12px 16px;border-radius:8px;background:var(--brand-soft);font-weight:500}
+.submit-row{margin-top:28px;text-align:center}
+.submit-row .msg{min-height:1.6em;color:var(--wrong);margin-bottom:10px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 40px}
+
+@media (max-width:560px){
+  body{font-size:16px}
+  .login-card{padding:28px 22px}
+  .big-number{font-size:72px}
+  .q{padding:18px 16px}
+  .q legend{font-size:18px}
+  .count{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .progress span{transition:none}
+}
+
+/* ---------- Beautiful background and polish ---------- */
+:root{
+  --bar:rgba(255,255,255,.82);
+  --shadow:0 14px 36px -16px rgba(11,60,70,.35);
+  --glow-a:rgba(11,93,87,.30);
+  --glow-b:rgba(201,138,11,.24);
+  --glow-c:rgba(70,120,200,.24);
+  --glow-d:rgba(110,190,160,.30);
+  --base-1:#eef6f3;
+  --base-2:#e5edf6;
+  --dots:rgba(11,93,87,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bar:rgba(23,36,41,.82);
+    --shadow:0 14px 36px -16px rgba(0,0,0,.7);
+    --glow-a:rgba(52,170,155,.28);
+    --glow-b:rgba(227,169,58,.16);
+    --glow-c:rgba(70,110,210,.26);
+    --glow-d:rgba(40,120,110,.26);
+    --base-1:#0c161a;
+    --base-2:#101c26;
+    --dots:rgba(140,220,210,.07);
+  }
+}
+body{background:var(--base-1)}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 620px at 8% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(820px 600px at 100% 2%, var(--glow-b), transparent 58%),
+    radial-gradient(900px 700px at 85% 108%, var(--glow-c), transparent 62%),
+    radial-gradient(760px 520px at -4% 100%, var(--glow-d), transparent 60%),
+    linear-gradient(160deg, var(--base-1), var(--base-2));
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(var(--dots) 1.2px, transparent 1.4px) 0 0/24px 24px;
+  -webkit-mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+          mask-image:linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+}
+.login-card,.q,.result{box-shadow:var(--shadow)}
+.login-card{border-top:5px solid var(--gold)}
+.bar{background:var(--bar);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.login .made,.made{margin:26px 0 0;text-align:center;color:var(--muted);font-size:15px}
+.made strong{color:var(--brand);font-family:var(--read);font-size:18px;font-weight:600}
+.made-top{margin:-12px 0 20px;color:var(--muted);font-size:15px}
+.made-top strong{color:var(--brand)}
+footer{color:var(--muted)}
+footer .by{display:inline-block;margin-top:6px;font-size:16px}
+footer .by strong{color:var(--brand);font-family:var(--read);font-size:19px;font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- Login -->
+<section id="login" class="login">
+  <div class="login-card">
+    <p class="big-number" aria-hidden="true">40</p>
+    <h1>Chapter 3 Quiz: Ethical Decision Making and Moral Judgments</h1>
+    <p>Forty hard multiple-choice questions. The correct answer and a short explanation appear right after you answer each question.</p>
+    <div id="loginForm">
+      <label for="nameInput">Name</label>
+      <input id="nameInput" type="text" autocomplete="off" maxlength="40" placeholder="Enter your name">
+      <label for="passInput" class="lbl2">Password</label>
+      <input id="passInput" type="password" autocomplete="off" maxlength="40" placeholder="Enter the password">
+      <div id="loginError" class="error" role="alert"></div>
+      <button class="btn block" type="button" id="startBtn">Start quiz</button>
+      <noscript><p class="error">JavaScript is turned off or blocked. The quiz needs JavaScript to run.</p></noscript>
+    </div>
+    <p class="made">Made by <strong>Yehenew</strong></p>
+  </div>
+</section>
+
+<!-- Quiz -->
+<div id="app" class="hidden">
+  <header class="bar">
+    <div class="bar-in">
+      <span class="who" id="who"></span>
+      <div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progressWrap"><span id="progressFill"></span></div>
+      <span class="count" id="count">0 of 40 answered</span>
+      <button class="link" id="logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro" id="intro">
+      <h1>Ethical Decision Making and Moral Judgments</h1>
+      <p>Choose an answer and the correct answer appears right away with a short explanation. Your answer is locked once you choose it. When you finish, press the button at the bottom to see your result.</p>
+      <p class="made-top">Made by <strong>Yehenew</strong></p>
+    </div>
+
+    <form id="quizForm" novalidate></form>
+
+    <section id="result" class="result hidden" tabindex="-1" aria-live="polite"></section>
+
+    <div class="submit-row" id="submitRow">
+      <div class="msg" id="submitMsg" role="alert"></div>
+      <button class="btn" id="submitBtn" type="button">Finish and see my result</button>
+    </div>
+  </main>
+  <footer>Based on Moral and Citizenship Education (MCED 1011), Chapter Three.<br><span class="by">Made by <strong>Yehenew</strong></span></footer>
+</div>
+
+<script>
+/* In each item, o[0] is the correct answer; options are shuffled on every attempt. */
+const QUESTIONS = [
+{ q:"A student values her education only because it will lead to a well-paid job. In the module’s terms, she treats education as:",
+  o:["An instrumental good","An intrinsic good","An instrumentally bad thing","An intrinsically bad thing"],
+  e:"A thing is an instrumental good when its goodness lies in being an instrument toward something else. An intrinsic good is valued for what it is, not for what it leads to." },
+
+{ q:"In the module’s discussion of death and dying, which value means respecting a person’s preferences about where, how and when they die?",
+  o:["Autonomy","Sanctity of life","Quality of life","Justice"],
+  e:"The module lists three key values: sanctity of life (being alive is deeply valued), quality of life (positive experiences, avoiding negative ones) and autonomy (respecting a person’s preferences)." },
+
+{ q:"According to the module, which of the following is the SECOND key task of ethics?",
+  o:["Evaluating the adequacy of the reasons we give for our actions, such as whether they rest on sound evidence or logical argument","Analyzing and critically considering the values we hold and the claims we make about our obligations to one another","Telling people exactly what to do in every moral situation","Replacing the laws of a society with moral rules"],
+  e:"The first task is to analyze the values we hold and the claims about obligations. The second is to evaluate the adequacy of our reasons." },
+
+{ q:"What does the module say is the aim of ethics, “despite popular opinion”?",
+  o:["To offer tools for thinking about difficult problems, rather than to take the high moral ground and tell people what to do","To give final and definitive answers to every ethical problem","To tell people what to do from a position of moral authority","To prove that one ethical theory is correct and all others are wrong"],
+  e:"The module says ethical problems are often unclear and cannot always be resolved definitively. Good ethical thinking seeks out the grey and acknowledges complexity." },
+
+{ q:"What does the module say people involved in an ethically challenging situation must be prepared to do?",
+  o:["Review and revise their position in light of reflection, discussion and changing circumstances","Defend their first position no matter what others argue","Leave the decision to the person with the most authority","Avoid discussion so that conflict does not grow"],
+  e:"The module says everyone involved is obliged to resolve problems in the most sincere, reasonable and collaborative way possible, which means being ready to revise their position." },
+
+{ q:"Why does the module discuss the simple rule “it is wrong to kill” and questions such as capital punishment, self-defence and euthanasia?",
+  o:["To show that everyday rules of thumb are tested by complex cases, so we need theoretical frameworks to reason about them","To prove that killing is never wrong in any circumstance","To show that ethical questions have simple answers","To argue that rules of thumb should never be used"],
+  e:"Most people use day-to-day rules of thumb. When life becomes complex, straightforward answers are not always available, so we need frameworks that help find rational, coherent solutions." },
+
+{ q:"According to Traer (2013), what is our conscience?",
+  o:["The integration of our moral sentiments (from empathy) and our moral principles (from ethical reasoning)","Our emotions only, with no role for reason","The set of laws and regulations of our society","The moral teaching we received from our family"],
+  e:"Empathy gives us moral sentiments, and ethical reasoning about them gives us moral principles. Their integration is conscience, which is based on emotion but should be supported by reason." },
+
+{ q:"In moral philosophy, an argument is mainly about:",
+  o:["The reasons underlying our beliefs or opinions","The beliefs or opinions themselves","How strongly we feel about an issue","Winning the debate against the other person"],
+  e:"The module says an argument is not simply about our beliefs or opinions but about the reasons underlying them." },
+
+{ q:"According to the module, what is the real value of discussing and debating ethical questions?",
+  o:["Offering carefully considered arguments and gaining a deeper, rational understanding of the reasons behind beliefs, which needs careful listening to others","Winning the argument and scoring points against the other person","Convincing others to accept our intuitions without question","Avoiding disagreement between people"],
+  e:"The value is not to ‘win the argument’ but to give reasoned support for our ideas and to listen, analyze and learn from the arguments of others." },
+
+{ q:"One landowner says he will build a plastic recycling plant to create local jobs, but his real, hidden motive is profit. A second landowner openly says he wants both personal profit and local jobs. According to the module:",
+  o:["The first is a rationalisation, while the second gives two true reasons","Both are rationalisations","Neither is a rationalisation","The second is a rationalisation, while the first gives a true reason"],
+  e:"A rationalisation uses seemingly credible motives to cover up the true motives. The second landowner does not hide his motives, so he may be giving two true reasons." },
+
+{ q:"Someone argues that because nonhuman animals are similar to humans in important ways, we should ascribe rights to them as we do to humans. What form of critical reasoning is this?",
+  o:["Reasoning by analogy","Deductive reasoning","Inductive reasoning","Rationalisation"],
+  e:"Reasoning by analogy explains one thing by comparing it to something similar, though also different. In a good analogy the similarity outweighs the dissimilarity." },
+
+{ q:"“Every person has human rights. Almaz is a person. Therefore, Almaz has human rights.” Which form of critical reasoning is this?",
+  o:["Deductive reasoning","Inductive reasoning","Reasoning by analogy","Rationalisation"],
+  e:"Deductive reasoning applies a general principle to a particular situation." },
+
+{ q:"Growing evidence that burning fossil fuels harms the global climate is used to argue that we have a moral duty to reduce carbon emissions. Which form of reasoning is this?",
+  o:["Inductive reasoning","Deductive reasoning","Reasoning by analogy","Argument from authority"],
+  e:"Inductive reasoning provides evidence to support a hypothesis. The more evidence there is, the more we can rely on it." },
+
+{ q:"According to the module, why should faith-based arguments not be excluded from the study of ethics?",
+  o:["People do not always agree on right and wrong, so it is not clear that rational reflection alone can settle it, and many people look to religion for moral guidance","Religious arguments are always more rational than philosophical ones","Divine commands are logically necessary to know what is right","The law requires ethical discussions to include religion"],
+  e:"The module notes that some philosophers consider faith-based arguments indefensible, but gives these reasons for keeping them in the discussion." },
+
+{ q:"Which of the following is NOT one of the three main ways of testing a moral argument given in the module?",
+  o:["The popularity of its conclusion","Factual accuracy","Consistency","Good will"],
+  e:"The three tests are factual accuracy, consistency and good will." },
+
+{ q:"What does the module conclude from David Hume’s warning that we should not derive an “ought” from an “is”?",
+  o:["We cannot call something right or wrong simply because of how things are, but the accuracy of the facts is still very important in ethical discussion","Ethical discussion should be completely separated from facts","An “ought” can always be derived directly from facts","Facts are irrelevant to moral arguments"],
+  e:"The module says Hume’s point is reasonable, but it does not mean ethical discussion should be divorced from fact." },
+
+{ q:"A person says giving aid to charities is wrong because 90% of donations go to wealthy consultants. He is then shown that 90% actually goes to relieve poverty, and his argument loses its force. Which test of a moral argument did it fail?",
+  o:["Factual accuracy","Consistency","Good will","Intuition"],
+  e:"The argument depended on a factual claim that turned out to be incorrect, so it lost its force." },
+
+{ q:"Someone argues that the debts of poor countries to international lenders should be cancelled, but not the debts of poor individuals to banks, and shows no morally relevant difference between them. Which test does the argument fail?",
+  o:["Consistency","Factual accuracy","Good will","Deduction"],
+  e:"Arguments must be consistent. Treating two cases differently requires showing a morally relevant difference between them." },
+
+{ q:"Which criterion for testing a moral argument does the module describe as the most difficult to quantify?",
+  o:["Good will","Factual accuracy","Consistency","Logical validity"],
+  e:"An argument may be factually correct and consistent, yet it must also ‘exemplify good will’, which involves intuitions and emotions that are hard to integrate with rigorous debate." },
+
+{ q:"Why is “getting the facts”, the first step in the module’s decision framework, not enough to resolve an ethical issue?",
+  o:["Facts tell us only what is, not what ought to be, so an appeal to values is also needed","Facts are usually unreliable in ethical matters","Facts are only important to conservatives","Ethics always leads everyone to the same conclusion once the facts are known"],
+  e:"The module says the first step is among the most important and most overlooked, but facts alone do not tell us what ought to be." },
+
+{ q:"Which of the following is NOT one of the five approaches to ethical decision-making presented in the module?",
+  o:["The divine command approach","The fairness and justice approach","The common good approach","The rights approach"],
+  e:"The five approaches are fairness and justice, the common good, the utilitarian, the rights, and the virtues approaches." },
+
+{ q:"Which pairing of terms from the fairness and justice approach is correct?",
+  o:["Favoritism gives benefits to some people without a justifiable reason, while discrimination imposes burdens on people no different from those who are not burdened","Favoritism imposes burdens on people for no reason, while discrimination gives unjustified benefits","Favoritism is wrong but discrimination is acceptable if the intention is good","Both are acceptable if they are applied consistently"],
+  e:"The module says both favoritism and discrimination are unjust and wrong. The principle is to treat people the same unless there are morally relevant differences." },
+
+{ q:"According to the module, how does Aristotle arrive at the Highest Good, happiness?",
+  o:["By ascertaining the specific function of man, the ability to reason (logos), and fulfilling it","By finding that happiness lies only in pleasure","By finding that happiness lies only in fame and honor","By obeying religious commandments"],
+  e:"Aristotle rejected happiness in pleasure alone or fame and honor alone. A human’s function is to be good at what sets us apart: the ability to reason." },
+
+{ q:"Why does the module use the analogy of becoming good at football to explain Aristotle’s view of ethics?",
+  o:["Because ethics is a practical discipline: to become good one must practise being virtuous, not only study what virtue is","Because ethical knowledge is as precise as the rules of a game","Because ethics, like sport, should be done only by experts","Because the rules of football are moral rules"],
+  e:"Aristotle thought that ethical knowledge is general rather than precise, and that one becomes good by actually being virtuous." },
+
+{ q:"Which of the following lists correctly gives the four categories into which Aristotle said humans fall?",
+  o:["The virtuous, the continent, the incontinent and the vicious","The wise, the just, the foolish and the cruel","The virtuous, the tolerant, the intolerant and the vicious","The continent, the generous, the stingy and the vicious"],
+  e:"The module says that depending on how well humans fulfilled their function, Aristotle placed them in one of these four categories." },
+
+{ q:"How did contemporary ethicist John Rawls define the common good, according to the module?",
+  o:["As certain general conditions that are equally to everyone’s advantage","As the greatest happiness for the greatest number","As whatever the majority decides","As the sum of each person’s private goods"],
+  e:"The module adds that the common good originated more than 2,000 years ago in the writings of Plato, Aristotle and Cicero." },
+
+{ q:"A government cuts funding for public health care, public safety and public education to pay for a tax break for a few wealthy people. Which approach most directly challenges this decision?",
+  o:["The common good approach","The virtue approach","Ethical egoism","The right of privacy"],
+  e:"The common good approach stresses social systems and institutions, such as health care, safety and education, that benefit everyone. Its principle is that what is ethical is what advances the common good." },
+
+{ q:"A seller tells buyers that a used car has never been in an accident, although he knows it has, and the buyers decide to buy because of this. Which right does he mainly violate, according to the rights approach?",
+  o:["The right to the truth","The right of privacy","The right to what is agreed","The right not to be injured"],
+  e:"The right to the truth is the right to be told the truth and to be informed about matters that significantly affect our choices." },
+
+{ q:"A builder signs a contract to finish a house by June, takes the payment, then refuses to do the work. Which right does this violate?",
+  o:["The right to what is agreed","The right to the truth","The right of privacy","The right not to be injured"],
+  e:"The right to what is agreed is the right to what has been promised to those who freely entered into a contract or agreement." },
+
+{ q:"Which question from the module’s list of five questions for resolving a moral issue corresponds to the virtue approach?",
+  o:["Which course of action develops moral virtues?","What benefits and harms will each course of action produce?","Which course of action treats everyone the same, except where there is a justifiable reason not to?","Which course of action advances the common good?"],
+  e:"The other questions correspond to the utilitarian approach, the fairness and justice approach, and the common good approach." },
+
+{ q:"According to the module, a person alone on a desert island, such as Robinson Crusoe, is capable of moral or immoral action only toward:",
+  o:["Himself and nature","God only","Other people","No one, because morality cannot exist for him"],
+  e:"The module says most ethicists would hold that Crusoe is incapable of any really moral or immoral action except toward himself and nature. Social morality appears when other people are present." },
+
+{ q:"The first three of the Ten Commandments pertain to which aspect of morality?",
+  o:["Religious morality","Social morality","Individual morality","Morality and nature"],
+  e:"Religious morality concerns a person’s relationship to a supernatural being. A person could act immorally toward God without acting immorally toward anyone else." },
+
+{ q:"Which aspect of morality does the module call probably the most important, because it cuts across all the other aspects?",
+  o:["Social morality","Religious morality","Individual morality","Morality and nature"],
+  e:"Social morality concerns a human being in relation to other human beings and is found in more ethical systems than any other aspect." },
+
+{ q:"According to the module, why do we kill a wolf that has killed a sheep?",
+  o:["Because we do not want more of our sheep to be killed, not because we hold the wolf morally responsible","Because the wolf has a moral sense and chose to do wrong","Because animals are moral agents","Because the law holds the wolf responsible"],
+  e:"The module says only human beings can be moral or immoral. Animals and plants are classified as non-moral or amoral." },
+
+{ q:"Which statement about moral judgments is correct according to the module?",
+  o:["They are evaluative and normative, and apply mainly to voluntary actions","They are purely descriptive and apply equally to voluntary and involuntary actions","They apply to the instinctive behaviour of animals","They are based only on the consequences of an action"],
+  e:"Moral judgments place value on actions and assess them against norms. Involuntary actions are rarely open to moral judgment because a person is not usually held responsible for an act they did not initiate." },
+
+{ q:"According to Kant, which of the following acts has the greatest moral worth?",
+  o:["A shopkeeper gives correct change because duty requires honesty","A shopkeeper gives correct change because cheating would damage his business","A shopkeeper gives correct change because he fears punishment","A shopkeeper gives correct change because he naturally enjoys pleasing customers"],
+  e:"For Kant the truly moral act not only agrees with the moral law but is done for its sake. Acts from inclination or self-interest lack that moral worth." },
+
+{ q:"A driver injures a pedestrian by accident because he was neglecting his duty to pay attention. What does the module say about this?",
+  o:["Although unintentional, it can still be morally significant, because neglecting our duties makes us morally culpable","It is morally neutral, because it was an accident","It is morally neutral, because the driver meant no harm","It has no moral significance, because no one was an agent"],
+  e:"The module says accidental actions may be morally neutral, but some unintentional acts, such as those done through negligence, can be moral." },
+
+{ q:"Which argument for being moral does the module say tends to suppress the questioning of traditions and laws, which is at the core of creative moral reasoning?",
+  o:["The argument from tradition and law","The argument from enlightened self-interest","The argument from common human needs","The argument from divine reward"],
+  e:"The module calls the argument from tradition and law attractive, but says it tends to suppress this kind of questioning. Most of us probably first learned morality through it." },
+
+{ q:"Which of the following is NOT one of the five social benefits of moral rules from Hobbes’s perspective, as listed in the module?",
+  o:["Eliminating all differences of interest between people","Keeping society from falling apart","Reducing human suffering","Resolving conflicts of interest in just and orderly ways"],
+  e:"The five benefits are keeping society from falling apart, reducing human suffering, promoting human flourishing, resolving conflicts of interest justly and in an orderly way, and assigning praise and blame, reward and punishment, and guilt." },
+
+{ q:"According to the module, why should I be moral, even when I could break a moral rule without getting caught?",
+  o:["By occasionally accepting some disadvantage, I may gain a long-term advantage, and the whole moral way of life is not against my self-interest","Because every individual moral act always serves my self-interest","Because morality and self-interest are identical","Because I will always be caught eventually"],
+  e:"The module explains that an individual moral act may sometimes be at odds with self-interest, but the complete moral form of life in which the act is rooted is not." }
+];
+
+const TOTAL = QUESTIONS.length;
+const LETTERS = ["A","B","C","D"];
+const $ = id => document.getElementById(id);
+
+let player = "";
+let attempt = [];      // shuffled copy of questions for this attempt
+let submitted = false;
+let warnedUnanswered = false;
+
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function jumpTop(){
+  try{ window.scrollTo({top:0, behavior:"instant"}); }catch(e){ window.scrollTo(0,0); }
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function saveName(n){ try{ sessionStorage.setItem("quizPlayer", n); }catch(e){} }
+function loadName(){ try{ return sessionStorage.getItem("quizPlayer") || ""; }catch(e){ return ""; } }
+function clearName(){ try{ sessionStorage.removeItem("quizPlayer"); }catch(e){} }
+
+/* Login */
+/* Only these people may enter, and only with the password. */
+const ALLOWED_NAMES = ["YIMEN","YESHAMBEL","JHON","MEKIDELAWIT"];
+const PASSWORD = "0965392340";
+
+function doLogin(){
+  const typed = $("nameInput").value.trim().replace(/\s+/g," ");
+  const pass = $("passInput").value;
+  if(!typed || !pass){
+    $("loginError").textContent = "Enter your name and the password.";
+    (typed ? $("passInput") : $("nameInput")).focus();
+    return;
+  }
+  const match = ALLOWED_NAMES.find(n => n === typed.toUpperCase());
+  if(!match || pass !== PASSWORD){
+    $("loginError").textContent = "Access denied. Wrong name or password.";
+    $("passInput").value = "";
+    $("passInput").focus();
+    return;
+  }
+  $("loginError").textContent = "";
+  player = match.charAt(0) + match.slice(1).toLowerCase();
+  $("passInput").value = "";
+  try{
+    startQuiz();
+  }catch(err){
+    $("login").classList.remove("hidden");
+    $("loginError").textContent = "Something went wrong starting the quiz: " + err.message;
+  }
+}
+$("startBtn").addEventListener("click", doLogin);
+["nameInput","passInput"].forEach(id => $(id).addEventListener("keydown", e => {
+  if(e.key === "Enter"){ e.preventDefault(); doLogin(); }
+}));
+
+$("logout").addEventListener("click", () => {
+  clearName();
+  player = "";
+  $("app").classList.add("hidden");
+  $("login").classList.remove("hidden");
+  $("nameInput").value = "";
+  $("passInput").value = "";
+  $("loginError").textContent = "";
+  $("nameInput").focus();
+  window.scrollTo(0,0);
+});
+
+function startQuiz(){
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("who").textContent = player;
+  newAttempt();
+  window.scrollTo(0,0);
+}
+
+function newAttempt(){
+  submitted = false;
+  warnedUnanswered = false;
+  attempt = QUESTIONS.map((item,i) => ({
+    n:i+1,
+    q:item.q,
+    e:item.e,
+    options: shuffle(item.o.map((text,k) => ({text, correct:k===0}))),
+    picked:-1
+  }));
+  $("result").classList.add("hidden");
+  $("submitRow").classList.remove("hidden");
+  $("submitMsg").textContent = "";
+  $("intro").classList.remove("hidden");
+  renderQuiz();
+  updateProgress();
+}
+
+function renderQuiz(){
+  const form = $("quizForm");
+  form.innerHTML = attempt.map((it,qi) => `
+    <fieldset class="q" id="q${qi}" data-i="${qi}">
+      <legend><b>${it.n}.</b>${esc(it.q)}</legend>
+      <div class="opts">
+        ${it.options.map((op,oi) => `
+          <label class="opt" data-o="${oi}">
+            <input type="radio" name="q${qi}" value="${oi}">
+            <span class="ltr">${LETTERS[oi]}</span>
+            <span class="txt">${esc(op.text)}</span>
+          </label>`).join("")}
+      </div>
+      <div class="why hidden"></div>
+    </fieldset>`).join("");
+}
+
+/* Show the correct answer and explanation for one question, right away */
+function reveal(qi){
+  const it = attempt[qi];
+  const box = $("q"+qi);
+  if(box.dataset.done === "1") return;
+  box.dataset.done = "1";
+  box.classList.add("locked");
+  box.querySelectorAll("input").forEach(inp => inp.disabled = true);
+  const right = it.picked >= 0 && it.options[it.picked].correct;
+  box.dataset.right = right ? "1" : "0";
+
+  box.querySelectorAll(".opt").forEach(l => {
+    const oi = +l.dataset.o;
+    l.classList.remove("chosen");
+    if(it.options[oi].correct){
+      l.classList.add("correct");
+      l.insertAdjacentHTML("beforeend", `<span class="tag">${oi===it.picked ? "Your answer, correct" : "Correct answer"}</span>`);
+    } else if(oi === it.picked){
+      l.classList.add("incorrect");
+      l.insertAdjacentHTML("beforeend", `<span class="tag">Your answer</span>`);
+    }
+  });
+
+  const why = box.querySelector(".why");
+  why.classList.remove("hidden");
+  if(it.picked < 0) why.classList.add("skipped");
+  const ci = it.options.findIndex(o => o.correct);
+  why.innerHTML = `<strong>${it.picked < 0 ? "Not answered" : (right ? "Correct" : "Incorrect")}</strong>` +
+    (!right && it.picked >= 0 ? `<div class="mine">Your answer: ${LETTERS[it.picked]}. ${esc(it.options[it.picked].text)}</div>` : "") +
+    `<div class="ans">Correct answer: ${LETTERS[ci]}. ${esc(it.options[ci].text)}</div>` +
+    `<div class="exp-label">Explanation</div><div>${esc(it.e)}</div>`;
+}
+
+$("quizForm").addEventListener("change", e => {
+  if(submitted || e.target.type !== "radio") return;
+  const qi = +e.target.name.slice(1);
+  attempt[qi].picked = +e.target.value;
+  updateProgress();
+  reveal(qi);
+});
+
+function answeredCount(){ return attempt.filter(a => a.picked >= 0).length; }
+
+function updateProgress(){
+  const n = answeredCount();
+  $("progressFill").style.width = (n/TOTAL*100) + "%";
+  $("progressWrap").setAttribute("aria-valuenow", n);
+  $("count").textContent = n + " of " + TOTAL + " answered";
+}
+
+$("submitBtn").addEventListener("click", () => {
+  try{
+    finish();
+  }catch(err){
+    $("submitMsg").textContent = "Could not show the result: " + err.message;
+  }
+});
+
+function finish(){
+  submitted = true;
+  let score = 0;
+  attempt.forEach((it,qi) => {
+    reveal(qi);                       // reveals any skipped questions too
+    if(it.picked >= 0 && it.options[it.picked].correct) score++;
+  });
+  const pct = Math.round(score/TOTAL*100);
+  let verdict;
+  if(pct >= 90) verdict = "Excellent work. You know this chapter very well.";
+  else if(pct >= 70) verdict = "Strong result. Review the questions you missed to close the gaps.";
+  else if(pct >= 50) verdict = "A fair start. Re-read the sections behind the questions you missed, then try again.";
+  else verdict = "Chapter 3 needs more study. Read each explanation above, then retake the quiz.";
+
+  const res = $("result");
+  res.innerHTML = `
+    <h2>${esc(player)}, you have finished the quiz</h2>
+    <div class="score">${score}<small> / ${TOTAL} &nbsp;(${pct}%)</small></div>
+    <p>${esc(player)}, you answered ${score} of ${TOTAL} questions correctly. ${verdict}</p>
+    <div class="result-actions">
+      <button class="btn" type="button" id="retake">Retake quiz</button>
+      <button class="btn ghost" type="button" id="toggleWrong">Show only missed questions</button>
+    </div>`;
+  res.classList.remove("hidden");
+  $("submitRow").classList.add("hidden");
+  $("submitMsg").textContent = "";
+
+  $("retake").addEventListener("click", () => { newAttempt(); jumpTop(); });
+  let onlyWrong = false;
+  $("toggleWrong").addEventListener("click", e => {
+    onlyWrong = !onlyWrong;
+    attempt.forEach((_,qi) => {
+      const box = $("q"+qi);
+      box.classList.toggle("hidden", onlyWrong && box.dataset.right === "1");
+    });
+    e.target.textContent = onlyWrong ? "Show all questions" : "Show only missed questions";
+    res.scrollIntoView({block:"start"});
+  });
+
+  res.focus({preventScroll:true});
+  res.scrollIntoView({block:"start"});
+}
+
+/* Always start at the login screen */
+$("nameInput").focus();
+</script>
+</body>
+</html>
